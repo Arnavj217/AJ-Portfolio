@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arnav Jain | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #020617; color: #f8fafc; scroll-behavior: smooth; overflow-x: hidden; }
+        
+        .glow-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        .glow-card:hover {
+            border-color: rgba(96, 165, 250, 0.5);
+            box-shadow: 0 0 30px rgba(37, 99, 235, 0.2);
+            transform: translateY(-10px);
+        }
+        
+        .hero-gradient { background: radial-gradient(circle at 50% 50%, #1e3a8a 0%, #020617 100%); }
+        
+        .bubble-container {
+            position: relative;
+            height: 600px;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 3rem;
+        }
+
+        .skill-bubble {
+            position: absolute;
+            white-space: nowrap;
+            animation: move-bubble var(--duration) linear infinite alternate;
+            left: var(--start-x);
+            top: var(--start-y);
+            padding: 0.75rem 1.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 9999px;
+        }
+
+        @keyframes move-bubble {
+            from { transform: translate(0, 0); }
+            to { transform: translate(var(--move-x), var(--move-y)); }
+        }
+
+        .gradient-text { 
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%); 
+            background-clip: text;
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+
+        /* Typing cursor style */
+        #typing-skills::after {
+            content: "|";
+            animation: blink 0.7s infinite;
+            color: #60a5fa;
+            margin-left: 4px;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        /* Pipeline Flow Styles */
+        .pipeline-container { position: relative; padding: 4rem 0; }
+        .pipeline-svg { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+        .pipeline-path { stroke: rgba(59, 130, 246, 0.1); stroke-width: 4; fill: none; }
+        .pipeline-pulse {
+            stroke: #60a5fa; stroke-width: 4; fill: none;
+            stroke-dasharray: 100, 2500;
+            animation: dash 10s linear infinite;
+        }
+        @keyframes dash { from { stroke-dashoffset: 2500; } to { stroke-dashoffset: 0; } }
+
+        /* Node Auto-Glow Sync */
+        @keyframes node-glow {
+            0%, 100% { border-color: rgba(255,255,255,0.1); box-shadow: none; }
+            50% { border-color: #60a5fa; box-shadow: 0 0 40px rgba(96, 165, 250, 0.4); transform: scale(1.02); }
+        }
+        .node-1 { animation: node-glow 10s infinite 0s; }
+        .node-2 { animation: node-glow 10s infinite 1.2s; }
+        .node-3 { animation: node-glow 10s infinite 2.4s; }
+        .node-4 { animation: node-glow 10s infinite 3.6s; }
+        .node-5 { animation: node-glow 10s infinite 4.8s; }
+        .node-6 { animation: node-glow 10s infinite 6.0s; }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed w-full z-50 px-6 py-4 flex justify-between items-center top-0 backdrop-blur-md border-b border-white/10">
+        <div class="text-2xl font-extrabold tracking-tighter gradient-text">AJ</div>
+        <div class="hidden lg:flex space-x-10 text-xs font-bold uppercase tracking-widest text-slate-400">
+            <a href="#education" class="hover:text-white transition">Education</a>
+            <a href="#skills" class="hover:text-white transition">Skills</a>
+            <a href="#projects" class="hover:text-white transition">Projects</a>
+            <a href="#certs" class="hover:text-white transition">Certificates</a>
+            <a href="#volunteering" class="hover:text-white transition">Volunteering</a>
+            <a href="#contact" class="hover:text-white transition">Contact</a>
+        </div>
+        <a href="https://drive.google.com/file/d/1n7WP6h7MrpMPTFK7DOG9srDhFxgThuOs/view?usp=drivesdk" target="_blank">
+    <button class="bg-blue-600 hover:bg-blue-500 text-white px-6 py-2 rounded-full text-xs font-bold transition-all transform hover:scale-105">
+        RESUME
+    </button>
+</a>
+    </nav>
+
+    <section class="h-screen flex flex-col justify-center items-center text-center px-4 hero-gradient relative">
+        <h2 class="text-blue-400 font-bold tracking-[0.3em] mb-4 uppercase text-sm md:text-base">Computer Engineering & Management</h2>
+        <h1 class="text-6xl md:text-8xl font-black mb-8 leading-tight">Arnav <span class="gradient-text">Jain.</span></h1>
+        <p id="typing-skills" class="max-w-3xl text-white text-xl md:text-2xl font-semibold leading-relaxed min-h-[1.5em]"></p>
+        <br>
+        <a href="#projects" class="glow-card px-10 py-4 rounded-full font-bold transition flex items-center justify-center">VIEW MY WORK <i class="fas fa-arrow-down ml-2 text-xs"></i></a>
+    </section>
+
+    <section id="education" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-20">
+            <h3 class="text-blue-500 font-bold tracking-widest uppercase text-sm mb-2">Academic</h3>
+            <h2 class="text-4xl md:text-5xl font-extrabold">Education</h2>
+        </div>
+        <div class="grid lg:grid-cols-3 gap-8">
+            <div class="glow-card p-10 rounded-[2.5rem] border-b-4 border-blue-500">
+                <span class="text-slate-500 text-xs font-bold uppercase tracking-widest">Jul 2024 - Jul 2029</span>
+                <h4 class="text-xl font-bold mt-4">MBA Tech, Computer Engineering</h4>
+                <p class="text-blue-400 text-sm font-semibold mt-1">SVKM's NMIMS</p>
+                <p class="mt-4 text-xs font-bold bg-white/5 w-max px-3 py-1 rounded-lg">CGPA: 8.5 / 10</p>
+            </div>
+            <div class="glow-card p-10 rounded-[2.5rem]">
+                <span class="text-slate-500 text-xs font-bold uppercase tracking-widest">Apr 2022 - Apr 2024</span>
+                <h4 class="text-xl font-bold mt-4">Senior Secondary (XII)</h4>
+                <p class="text-purple-400 text-sm font-semibold mt-1">Aklank Public School</p>
+                <p class="mt-4 text-xs font-bold bg-white/5 w-max px-3 py-1 rounded-lg">Grade: A</p>
+            </div>
+            <div class="glow-card p-10 rounded-[2.5rem]">
+                <span class="text-slate-500 text-xs font-bold uppercase tracking-widest">Apr 2010 - Apr 2022</span>
+                <h4 class="text-xl font-bold mt-4">Secondary School (X)</h4>
+                <p class="text-pink-400 text-sm font-semibold mt-1">Saint Paul's School, Kota</p>
+                <p class="mt-4 text-xs font-bold bg-white/5 w-max px-3 py-1 rounded-lg">Grade: A++</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-32 px-6 bg-slate-900/20">
+        <div class="max-w-7xl mx-auto text-center">
+            <h3 class="text-blue-500 font-bold tracking-widest uppercase text-sm mb-2">Expertise</h3>
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-16">Technical Ecosystem</h2>
+            
+            <div class="glow-card bubble-container">
+                <div class="skill-bubble glow-card text-blue-400" style="--duration: 5s; --start-x: 5%; --start-y: 10%; --move-x: 30px; --move-y: 50px;">Deep Learning</div>
+                <div class="skill-bubble glow-card text-blue-400" style="--duration: 6s; --start-x: 25%; --start-y: 15%; --move-x: -20px; --move-y: 40px;">Machine Learning</div>
+                <div class="skill-bubble glow-card text-blue-400" style="--duration: 4s; --start-x: 45%; --start-y: 10%; --move-x: 50px; --move-y: -20px;">NLP</div>
+                <div class="skill-bubble glow-card text-blue-400" style="--duration: 7s; --start-x: 65%; --start-y: 15%; --move-x: -40px; --move-y: 60px;">Large Language Models (LLM)</div>
+                <div class="skill-bubble glow-card text-blue-400" style="--duration: 5.5s; --start-x: 85%; --start-y: 10%; --move-x: 10px; --move-y: 80px;">AI Automation</div>
+
+                <div class="skill-bubble glow-card text-purple-400" style="--duration: 4.5s; --start-x: 10%; --start-y: 35%; --move-x: 60px; --move-y: -30px;">n8n</div>
+                <div class="skill-bubble glow-card text-purple-400" style="--duration: 8s; --start-x: 30%; --start-y: 40%; --move-x: -30px; --move-y: 100px;">C++</div>
+                <div class="skill-bubble glow-card text-purple-400" style="--duration: 6.5s; --start-x: 50%; --start-y: 35%; --move-x: 40px; --move-y: 20px;">C</div>
+                <div class="skill-bubble glow-card text-purple-400" style="--duration: 5.8s; --start-x: 70%; --start-y: 40%; --move-x: -50px; --move-y: -50px;">Python (Advanced)</div>
+                <div class="skill-bubble glow-card text-purple-400" style="--duration: 4.8s; --start-x: 90%; --start-y: 35%; --move-x: 20px; --move-y: 40px;">HTML</div>
+
+                <div class="skill-bubble glow-card text-green-400" style="--duration: 7.2s; --start-x: 5%; --start-y: 60%; --move-x: 80px; --move-y: -40px;">Full-Stack Development</div>
+                <div class="skill-bubble glow-card text-green-400" style="--duration: 5.2s; --start-x: 25%; --start-y: 65%; --move-x: -40px; --move-y: 30px;">Web Application Development</div>
+                <div class="skill-bubble glow-card text-green-400" style="--duration: 6.8s; --start-x: 45%; --start-y: 60%; --move-x: 60px; --move-y: 50px;">Web Services API</div>
+                <div class="skill-bubble glow-card text-green-400" style="--duration: 4.2s; --start-x: 65%; --start-y: 65%; --move-x: -20px; --move-y: -60px;">Cloud Computing</div>
+                <div class="skill-bubble glow-card text-green-400" style="--duration: 5.7s; --start-x: 85%; --start-y: 60%; --move-x: 30px; --move-y: -20px;">Cloud Storage</div>
+
+                <div class="skill-bubble glow-card text-yellow-400" style="--duration: 6.3s; --start-x: 10%; --start-y: 85%; --move-x: -30px; --move-y: -80px;">Event Management</div>
+                <div class="skill-bubble glow-card text-yellow-400" style="--duration: 4.7s; --start-x: 30%; --start-y: 90%; --move-x: 50px; --move-y: -40px;">HTTP Requests</div>
+                <div class="skill-bubble glow-card text-yellow-400" style="--duration: 5.9s; --start-x: 50%; --start-y: 85%; --move-x: -60px; --move-y: 20px;">AutoCAD</div>
+                <div class="skill-bubble glow-card text-yellow-400" style="--duration: 7.5s; --start-x: 70%; --start-y: 90%; --move-x: 40px; --move-y: -50px;">Team Leadership</div>
+                <div class="skill-bubble glow-card text-yellow-400" style="--duration: 6.1s; --start-x: 90%; --start-y: 85%; --move-x: -10px; --move-y: -70px;">DBMS</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-32 px-6 max-w-7xl mx-auto">
+    <h2 class="text-4xl md:text-5xl font-extrabold mb-20 text-center">Featured Projects</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <a href="https://orion-ai-kappa.vercel.app/" target="_blank" class="glow-card rounded-[2rem] overflow-hidden block">
+            <div class="h-48 bg-blue-900/50 p-6 flex flex-col justify-end">
+                <h4 class="text-xl font-bold mb-1">Orion AI</h4>
+                <p class="text-[10px] text-slate-300">Bilingual Voice-Activated Assistant.</p>
+            </div>
+            <div class="p-6 flex flex-wrap gap-2">
+                <span class="text-[9px] bg-blue-500/10 text-blue-400 px-2 py-1 rounded-full font-bold">NLP</span>
+                <span class="text-[9px] bg-indigo-500/10 text-indigo-400 px-2 py-1 rounded-full font-bold">Data Analysis</span>
+            </div>
+        </a>
+
+        <a href="https://aravj217.github.io/Vox-Assist-Automation/" target="_blank" class="glow-card rounded-[2rem] overflow-hidden block">
+            <div class="h-48 bg-green-900/50 p-6 flex flex-col justify-end">
+                <h4 class="text-xl font-bold mb-1">Vox Assist</h4>
+                <p class="text-[10px] text-slate-300">AI-Powered Feedback Automation.</p>
+            </div>
+            <div class="p-6 flex flex-wrap gap-2">
+                <span class="text-[9px] bg-green-500/10 text-green-400 px-2 py-1 rounded-full font-bold">Automation Agents</span>
+                <span class="text-[9px] bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded-full font-bold">n8n</span>
+            </div>
+        </a>
+
+        <a href="https://shri-jains-e-commerce.vercel.app/" target="_blank" class="glow-card rounded-[2rem] overflow-hidden block">
+            <div class="h-48 bg-slate-800/50 p-6 flex flex-col justify-end">
+                <h4 class="text-xl font-bold mb-1">E-commerce Website</h4>
+                <p class="text-[10px] text-slate-300">Full-Stack Digital Storefront.</p>
+            </div>
+            <div class="p-6 flex flex-wrap gap-2">
+                <span class="text-[9px] bg-blue-500/10 text-blue-400 px-2 py-1 rounded-full font-bold">NODE.JS</span>
+                <span class="text-[9px] bg-blue-500/10 text-blue-400 px-2 py-1 rounded-full font-bold">MYSQL</span>
+                <span class="text-[9px] bg-blue-500/10 text-blue-400 px-2 py-1 rounded-full font-bold">AI Automation</span>
+            </div>
+        </a>
+        
+        <a href="https://career-guru-mauve.vercel.app/" target="_blank" class="glow-card rounded-[2rem] overflow-hidden block">
+            <div class="h-48 bg-pink-900/50 p-6 flex flex-col justify-end">
+                <h4 class="text-xl font-bold mb-1">Career Guru</h4>
+                <p class="text-[10px] text-slate-300">AI Driven Career Advisory.</p>
+            </div>
+            <div class="p-6 flex flex-wrap gap-2 text-pink-400">
+                <span class="text-[9px] bg-pink-500/10 px-2 py-1 rounded-full font-bold">MACHINE LEARNING</span>
+                <span class="text-[9px] bg-pink-500/10 px-2 py-1 rounded-full font-bold">AI Integration</span>
+            </div>
+        </a>
+
+        <a href="https://arnavj217.github.io/Prodigy_WD_05/" target="_blank" class="glow-card rounded-[2rem] overflow-hidden block">
+            <div class="h-48 bg-cyan-900/50 p-6 flex flex-col justify-end">
+                <h4 class="text-xl font-bold mb-1">Weather Web App</h4>
+                <p class="text-[10px] text-slate-300">Real-time Weather Forecasting.</p>
+            </div>
+            <div class="p-6 flex flex-wrap gap-2 text-cyan-400">
+                <span class="text-[9px] bg-cyan-500/10 px-2 py-1 rounded-full font-bold">GEOLOCATION</span>
+                <span class="text-[9px] bg-cyan-500/10 px-2 py-1 rounded-full font-bold">Rest API</span>
+            </div>
+        </a>
+
+        <a href="https://nmims-leave-portal.vercel.app/" target="_blank" class="glow-card rounded-[2rem] overflow-hidden block">
+            <div class="h-48 bg-indigo-900/50 p-6 flex flex-col justify-end">
+                <h4 class="text-xl font-bold mb-1">NMIMS Leave Portal</h4>
+                <p class="text-[10px] text-slate-300">Digitized Academic Leave Management.</p>
+            </div>
+            <div class="p-6 flex flex-wrap gap-2 text-indigo-400">
+                <span class="text-[9px] bg-indigo-500/10 px-2 py-1 rounded-full font-bold">PHP/PYTHON</span>
+                <span class="text-[9px] bg-indigo-500/10 px-2 py-1 rounded-full font-bold">UI/UX</span>
+            </div>
+        </a>
+    </div>
+</section>
+
+<section id="certs" class="py-32 px-6 bg-slate-900/10 relative">
+        <div class="max-w-7xl mx-auto text-center mb-24">
+            <h3 class="text-blue-500 font-bold tracking-widest uppercase text-sm mb-2">Verified Merits</h3>
+            <h2 class="text-4xl md:text-5xl font-extrabold">Professional Certifications</h2>
+        </div>
+
+        <style>
+            /* Pipeline Animation Flow */
+            .pipeline-container { position: relative; padding: 4rem 0; }
+            .pipeline-svg { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+            .pipeline-path { stroke: rgba(59, 130, 246, 0.1); stroke-width: 4; fill: none; }
+            .pipeline-pulse {
+                stroke: #60a5fa; stroke-width: 4; fill: none;
+                stroke-dasharray: 150, 3500;
+                animation: dash-sync 12s linear infinite;
+            }
+            @keyframes dash-sync { from { stroke-dashoffset: 3500; } to { stroke-dashoffset: 0; } }
+
+            /* Card Glow Synchronization */
+            @keyframes node-highlight {
+                0%, 100% { border-color: rgba(255,255,255,0.1); box-shadow: none; transform: scale(1); background: rgba(255, 255, 255, 0.03); }
+                50% { border-color: #60a5fa; box-shadow: 0 0 40px rgba(96, 165, 250, 0.4); transform: scale(1.03); background: rgba(59, 130, 246, 0.08); }
+            }
+            
+            /* Logic: 12 cards over 12 seconds = 1s delay increments */
+            .node-1 { animation: node-highlight 12s infinite 0s; }
+            .node-2 { animation: node-highlight 12s infinite 1s; }
+            .node-3 { animation: node-highlight 12s infinite 2s; }
+            .node-4 { animation: node-highlight 12s infinite 3s; }
+            .node-5 { animation: node-highlight 12s infinite 4s; }
+            .node-6 { animation: node-highlight 12s infinite 5s; }
+            .node-7 { animation: node-highlight 12s infinite 6s; }
+            .node-8 { animation: node-highlight 12s infinite 7s; }
+            .node-9 { animation: node-highlight 12s infinite 8s; }
+            .node-10 { animation: node-highlight 12s infinite 9s; }
+            .node-11 { animation: node-highlight 12s infinite 10s; }
+            .node-12 { animation: node-highlight 12s infinite 11s; }
+        </style>
+
+        <div class="max-w-5xl mx-auto pipeline-container">
+            <svg class="pipeline-svg" viewBox="0 0 400 3500" preserveAspectRatio="none">
+                <path d="M200,0 L200,3500" class="pipeline-path"></path>
+                <path d="M200,0 L200,3500" class="pipeline-pulse"></path>
+            </svg>
+
+            <div class="flex flex-col space-y-24 items-center">
+                <div class="glow-card node-1 p-8 rounded-3xl w-full max-w-lg md:ml-48">
+                    <div class="flex items-center gap-6">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOCeelFeevQxWiNAoRmj9cLCFOqDkziG1tWA&s" class="w-12 h-12 object-contain grayscale brightness-200">
+                        <div>
+                            <h4 class="text-xl font-bold uppercase">AI Training</h4>
+                            <p class="text-blue-400 text-xs font-bold uppercase mt-1">Qualcomm • Dec 2025</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glow-card node-2 p-8 rounded-3xl w-full max-w-lg md:-ml-48">
+                    <div class="flex items-center gap-6">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Google_Cloud_logo.svg" class="w-12 h-12 object-contain">
+                        <div>
+                            <h4 class="text-xl font-bold uppercase">Cloud Skills Boost</h4>
+                            <p class="text-emerald-400 text-xs font-bold uppercase mt-1">Google Cloud • Nov 2025</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glow-card node-3 p-8 rounded-3xl w-full max-w-lg md:ml-48">
+                    <div class="flex items-center gap-6">
+                        <img src="https://i.pinimg.com/474x/5e/fc/7a/5efc7a0635db07d8ba2fa543fb08ffc3.jpg" class="w-12 h-12 object-contain">
+                        <div>
+                            <h4 class="text-xl font-bold uppercase">Sustainable Development</h4>
+                            <p class="text-pink-400 text-xs font-bold uppercase mt-1">Nestle • Mar 2025</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glow-card node-4 p-8 rounded-3xl w-full max-w-lg md:-ml-48">
+                    <div class="flex items-center gap-6">
+                        <img src="https://slone.li/hs-fs/hubfs/01-nvidia-logo-vert-500x200-2c50-p@2x.png?width=1500&name=01-nvidia-logo-vert-500x200-2c50-p@2x.png" class="w-12 h-12 object-contain">
+                        <div>
+                            <h4 class="text-xl font-bold uppercase">AI on Jetson Nano</h4>
+                            <p class="text-purple-400 text-xs font-bold uppercase mt-1">NVIDIA • Dec 2024</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glow-card node-5 p-8 rounded-3xl w-full max-w-lg md:ml-48">
+                    <div class="flex items-center gap-6">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnAsaa8pxeL7xBRxWe4HopT7pjKHmEZYPl7g&s" class="w-12 h-12 object-contain grayscale brightness-200">
+                        <div>
+                            <h4 class="text-xl font-bold uppercase">C/C++ Engineering</h4>
+                            <p class="text-yellow-400 text-xs font-bold uppercase mt-1">Samyak Classes • May 2024</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glow-card node-6 p-8 rounded-3xl w-full max-w-lg md:-ml-48">
+                    <div class="flex items-center gap-6">
+                        <img src="https://images.seeklogo.com/logo-png/31/1/amazon-web-services-aws-logo-png_seeklogo-319188.png" class="w-12 h-12 object-contain grayscale brightness-200">
+                        <div>
+                            <h4 class="text-xl font-bold uppercase">Solution Architecture</h4>
+                            <p class="text-blue-400 text-xs font-bold uppercase mt-1">AWS • Dec 2024</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glow-card node-7 p-8 rounded-3xl w-full max-w-lg md:ml-48">
+                    <div class="flex items-center gap-6">
+                        <img src="https://media.licdn.com/dms/image/v2/D4E0BAQE_lNuXmkKjBQ/company-logo_200_200/B4EZZaUISLHYAI-/0/1745271948687/hplife_logo?e=2147483647&v=beta&t=VGxBapsRUEcOtOABL-gyqKbIpRsFmLpoCrmS7L-HhyY" class="w-12 h-12 object-contain">
+                        <div>
+                            <h4 class="text-xl font-bold uppercase">AI for Beginners</h4>
+                            <p class="text-yellow-400 text-xs font-bold uppercase mt-1">HP Life • Jun 2025</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glow-card node-8 p-8 rounded-3xl w-full max-w-lg md:-ml-48">
+                    <div class="flex items-center gap-6">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Pendo.io_logo.png" class="w-12 h-12 object-contain">
+                        <div>
+                            <h4 class="text-xl font-bold uppercase">AI Product Management</h4>
+                            <p class="text-pink-400 text-xs font-bold uppercase mt-1">Pendo • Jun 2025</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glow-card node-9 p-8 rounded-3xl w-full max-w-lg md:ml-48">
+                    <div class="flex items-center gap-6">
+                        <img src="https://mma.prnewswire.com/media/1100016/Simplilearn_Logo.jpg?p=twitter" class="w-12 h-12 object-contain">
+                        <div>
+                            <h4 class="text-xl font-bold uppercase">Frontend Development</h4>
+                            <p class="text-blue-400 text-xs font-bold uppercase mt-1">Simplilearn • Jun 2025</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glow-card node-10 p-8 rounded-3xl w-full max-w-lg md:-ml-48">
+                    <div class="flex items-center gap-6">
+                        <img src="https://cdn.dribbble.com/userupload/20103349/file/original-a0411030f26482dcee9298419bf8d1c6.png" class="w-12 h-12 object-contain">
+                        <div>
+                            <h4 class="text-xl font-bold uppercase">Code Specialist</h4>
+                            <p class="text-purple-400 text-xs font-bold uppercase mt-1">CodeChef • Apr 2025</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glow-card node-11 p-8 rounded-3xl w-full max-w-lg md:ml-48">
+                    <div class="flex items-center gap-6">
+                        <img src="https://cdn.thebrandingjournal.com/wp-content/uploads/2015/04/hp_enterprise_logo_the_branding_journal.jpg" class="w-12 h-12 object-contain">
+                        <div>
+                            <h4 class="text-xl font-bold uppercase">Software Engineering</h4>
+                            <p class="text-orange-400 text-xs font-bold uppercase mt-1">HPE • May 2025</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glow-card node-12 p-8 rounded-3xl w-full max-w-lg md:-ml-48">
+                    <div class="flex items-center gap-6">
+                        <img src="https://media.licdn.com/dms/image/v2/D560BAQEuCHCCnh2xvg/company-logo_200_200/company-logo_200_200/0/1702218797585?e=2147483647&v=beta&t=-cVZ5I_3JpRlfLXZL_k3oIG9MCzA6kgpoeWrm_T-mOY" class="w-12 h-12 object-contain">
+                        <div>
+                            <h4 class="text-xl font-bold uppercase">Advanced Python</h4>
+                            <p class="text-green-400 text-xs font-bold uppercase mt-1">GeeksforGeeks • May 2025</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section id="volunteering" class="py-32 px-6 bg-slate-900/40">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-20 text-center">Leadership & Volunteering</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glow-card p-8 rounded-3xl border-l-4 border-blue-500">
+                    <h4 class="font-bold text-lg mb-1">Finance Club NMIMS</h4>
+                    <p class="text-slate-400 text-xs font-bold tracking-widest uppercase">Marketing & EM Manager</p>
+                    <p class="mt-4 text-[10px] text-slate-500">Jul 2024 - Present</p>
+                </div>
+                <div class="glow-card p-8 rounded-3xl border-l-4 border-blue-500">
+                    <h4 class="font-bold text-lg mb-1">GDG on Campus</h4>
+                    <p class="text-slate-400 text-xs font-bold tracking-widest uppercase">Marketing Manager</p>
+                    <p class="mt-4 text-[10px] text-slate-500">Jul 2025 - Present</p>
+                </div>
+                <div class="glow-card p-8 rounded-3xl border-l-4 border-blue-500">
+                    <h4 class="font-bold text-lg mb-1">Avinya Club</h4>
+                    <p class="text-slate-400 text-xs font-bold tracking-widest uppercase">EM Manager</p>
+                    <p class="mt-4 text-[10px] text-slate-500">Jul 2025 - Present</p>
+                </div>
+
+                <div class="glow-card p-8 rounded-3xl border-l-4 border-blue-500">
+                    <h4 class="font-bold text-lg mb-1">Coding Club NMIMS</h4>
+                    <p class="text-slate-400 text-xs font-bold tracking-widest uppercase">Technical Manager</p>
+                    <p class="mt-4 text-[10px] text-slate-500">Jul 2025 - Present</p>
+                </div>
+                <div class="glow-card p-8 rounded-3xl border-l-4 border-blue-500">
+                    <h4 class="font-bold text-lg mb-1">AMBIORA TechFest</h4>
+                    <p class="text-slate-400 text-xs font-bold tracking-widest uppercase">Organizing Manager</p>
+                    <p class="mt-4 text-[10px] text-slate-500">Jan 2025 - Feb 2025</p>
+                </div>
+                <div class="glow-card p-8 rounded-3xl border-l-4 border-blue-500">
+                    <h4 class="font-bold text-lg mb-1">Protsahan Cultural Fest</h4>
+                    <p class="text-slate-400 text-xs font-bold tracking-widest uppercase">Event Organizer</p>
+                    <p class="mt-4 text-[10px] text-slate-500">Mar 2025 - Apr 2025</p>
+                </div>
+
+                <div class="glow-card p-8 rounded-3xl border-l-4 border-blue-500">
+                    <h4 class="font-bold text-lg mb-1">Rang Drama Society</h4>
+                    <p class="text-slate-400 text-xs font-bold tracking-widest uppercase">Actor</p>
+                    <p class="mt-4 text-[10px] text-slate-500">Since Jul 2025</p>
+                </div>
+                <div class="glow-card p-8 rounded-3xl border-l-4 border-blue-500">
+                    <h4 class="font-bold text-lg mb-1">Sobus Insight Forum</h4>
+                    <p class="text-slate-400 text-xs font-bold tracking-widest uppercase">Event Manager</p>
+                    <p class="mt-4 text-[10px] text-slate-500">Jul 2025 - Present</p>
+                </div>
+                <div class="glow-card p-8 rounded-3xl border-l-4 border-blue-500">
+                    <h4 class="font-bold text-lg mb-1">Prarambh Prelude</h4>
+                    <p class="text-slate-400 text-xs font-bold tracking-widest uppercase">Anchor</p>
+                    <p class="mt-4 text-[10px] text-slate-500">Aug 2025 - Sep 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+        <section id="contact" class="py-32 px-6 bg-slate-900/20">
+    <div class="max-w-7xl mx-auto text-center">
+        <h3 class="text-blue-500 font-bold tracking-widest uppercase text-sm mb-2">Get In Touch</h3>
+        <h2 class="text-4xl md:text-5xl font-extrabold mb-20">Contact Me</h2>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 justify-items-center">
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/arnav-jain" target="_blank"
+               class="glow-card contact-card p-8 rounded-3xl flex flex-col items-center w-full max-w-[220px]">
+                <i class="fab fa-linkedin text-4xl text-blue-400 mb-4"></i>
+                <h4 class="font-bold text-lg">LinkedIn</h4>
+                <p class="text-xs text-slate-400 mt-1 text-center">Professional Network</p>
+            </a>
+
+            <!-- GitHub -->
+            <a href="https://github.com/Arnavj217" target="_blank"
+               class="glow-card contact-card p-8 rounded-3xl flex flex-col items-center w-full max-w-[220px]">
+                <i class="fab fa-github text-4xl text-white mb-4"></i>
+                <h4 class="font-bold text-lg">GitHub</h4>
+                <p class="text-xs text-slate-400 mt-1 text-center">Code Repository</p>
+            </a>
+
+            <!-- LeetCode -->
+            <a href="https://leetcode.com/Arnav2107" target="_blank"
+               class="glow-card contact-card p-8 rounded-3xl flex flex-col items-center w-full max-w-[220px]">
+                <i class="fas fa-code text-4xl text-yellow-400 mb-4"></i>
+                <h4 class="font-bold text-lg">LeetCode</h4>
+                <p class="text-xs text-slate-400 mt-1 text-center">Problem Solving</p>
+            </a>
+
+            <!-- Gmail -->
+            <a href="mailto:arnavjain2107@gmail.com"
+               class="glow-card contact-card p-8 rounded-3xl flex flex-col items-center w-full max-w-[220px]">
+                <i class="fas fa-envelope text-4xl text-red-400 mb-4"></i>
+                <h4 class="font-bold text-lg">Gmail</h4>
+                <p class="text-xs text-slate-400 mt-1 text-center">Send a Mail</p>
+            </a>
+
+            <!-- Phone -->
+            <div class="glow-card contact-card p-8 rounded-3xl flex flex-col items-center w-full max-w-[220px]">
+                <i class="fas fa-phone text-4xl text-green-400 mb-4"></i>
+                <h4 class="font-bold text-lg">Phone</h4>
+                <p class="text-xs text-slate-400 mt-1 text-center">+91 9166126059</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <footer class="py-20 text-center text-slate-600 text-[10px] font-black tracking-[0.5em] uppercase">
+        © 2026 Arnav Jain // Future Tech Specialist
+    </footer>
+
+    <script>
+        const phrases = [
+            "Focusing on AI and NLP",
+            "Building Intelligent AI Automation",
+            "Designing Full-Stack Systems",
+            "Turning Ideas Into Reality"
+        ];
+        
+        const typingElement = document.getElementById("typing-skills");
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typingSpeed = 100;
+
+        function typeLoop() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                typingElement.innerText = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+                typingSpeed = 50;
+            } else {
+                typingElement.innerText = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+                typingSpeed = 100;
+            }
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                typingSpeed = 2000; // Pause at end of phrase
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typingSpeed = 500; // Small pause before next phrase
+            }
+
+            setTimeout(typeLoop, typingSpeed);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            setTimeout(typeLoop, 500);
+        });
+    </script>
+
+</body>
+</html>
